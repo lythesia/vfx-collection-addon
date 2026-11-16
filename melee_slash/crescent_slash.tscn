@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bxejtv800vtui"]
+
+[ext_resource type="Script" uid="uid://hgw6euko861k" path="res://melee_slash/crescent_slash.gd" id="1"]
+
+[node name="CrescentSlash" type="Node2D" unique_id=1967725049]
+texture_filter = 1
+script = ExtResource("1")
+palette = PackedColorArray(0.79607844, 0.85882354, 0.9882353, 1, 0.8901961, 0.9254902, 0.9882353, 1, 1, 1, 1, 1)
+ellipse_aspect_ratio = 0.35
+ellipse_start_angle_degrees = -94.0
+ellipse_sweep_degrees = 180.0
+width_ratio = 0.7
+width_peak_position = 0.5
+trail_length = 1.0
+preview_playing = false
+preview_progress = 0.912

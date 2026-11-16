@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://csn7pkuc6pqwo"]
+
+[ext_resource type="Script" uid="uid://cc5c2n8tv86n4" path="res://melee_slash/melee_slash.gd" id="1"]
+
+[node name="MeleeSlash" type="Node2D" unique_id=1406383097]
+texture_filter = 1
+script = ExtResource("1")
+palette = PackedColorArray(0.79607844, 0.85882354, 0.9882353, 1, 0.8901961, 0.9254902, 0.9882353, 1, 1, 1, 1, 1)
+path_model = 1
+band_width = 11.0
+ellipse_sweep_degrees = 170.0
+trail_length = 0.49
+taper_power = 0.65
+leading_edge_length = 3.5
+duration = 5.0
+
+[node name="Start" type="Marker2D" parent="." unique_id=1275500753]
+visible = false
+position = Vector2(-48, 0)
+
+[node name="End" type="Marker2D" parent="." unique_id=1918976970]
+visible = false
+position = Vector2(48, 0)
+
+[node name="Bend" type="Marker2D" parent="." unique_id=560908802]
+visible = false
+position = Vector2(0, -36)
