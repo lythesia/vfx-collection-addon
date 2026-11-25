@@ -1,0 +1,116 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://flame/flash_demo.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://flame/flame.tscn" id="2_flame"]
+
+[node name="FlameFlashDemo" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Polygon2D" parent="."]
+z_index = -10
+color = Color(0.055, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 20
+text = "PIXEL FLAME  /  FLASH"
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 58.0
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "Same flame motion / normal, short flash, and held peak"
+
+[node name="Reference" parent="." instance=ExtResource("2_flame")]
+position = Vector2(120, 246)
+scale = Vector2(3, 3)
+
+[node name="Flashing" parent="." instance=ExtResource("2_flame")]
+position = Vector2(320, 246)
+scale = Vector2(3, 3)
+
+[node name="Peak" parent="." instance=ExtResource("2_flame")]
+position = Vector2(520, 246)
+scale = Vector2(3, 3)
+flash_strength = 1.0
+
+[node name="ReferenceLabel" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 256.0
+offset_right = 200.0
+horizontal_alignment = 1
+text = "01  NORMAL"
+
+[node name="FlashingLabel" type="Label" parent="."]
+offset_left = 240.0
+offset_top = 256.0
+offset_right = 400.0
+horizontal_alignment = 1
+text = "02  SHORT FLASH"
+
+[node name="PeakLabel" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 256.0
+offset_right = 600.0
+horizontal_alignment = 1
+text = "03  PEAK (HELD)"
+
+[node name="ReferenceHint" type="Label" parent="."]
+offset_left = 40.0
+offset_top = 280.0
+offset_right = 200.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "Original three colors"
+
+[node name="FlashState" type="Label" parent="."]
+offset_left = 240.0
+offset_top = 280.0
+offset_right = 400.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+text = "READY"
+
+[node name="PeakHint" type="Label" parent="."]
+offset_left = 440.0
+offset_top = 280.0
+offset_right = 600.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "Rim stays darker"
+
+[node name="FlashButton" type="Button" parent="."]
+offset_left = 30.0
+offset_top = 316.0
+offset_right = 180.0
+offset_bottom = 347.0
+focus_mode = 0
+text = "Flash / SPACE"
+
+[node name="AutoFlash" type="CheckButton" parent="."]
+offset_left = 205.0
+offset_top = 314.0
+offset_right = 365.0
+offset_bottom = 349.0
+focus_mode = 0
+button_pressed = true
+text = "Auto repeat"
+
+[node name="TimingHint" type="Label" parent="."]
+offset_left = 385.0
+offset_top = 323.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "Brief hold, then fade back"
+
+[node name="AutoTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="pressed" from="FlashButton" to="." method="flash"]
+[connection signal="toggled" from="AutoFlash" to="." method="_on_auto_toggled"]
+[connection signal="timeout" from="AutoTimer" to="." method="flash"]

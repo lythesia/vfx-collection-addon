@@ -1,0 +1,112 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://flame/flame.tscn" id="1_body"]
+[ext_resource type="PackedScene" path="res://flame/flame_front.tscn" id="2_front"]
+[ext_resource type="Script" path="res://flame/demo.gd" id="3_script"]
+
+[node name="FlameDemo" type="Node2D"]
+script = ExtResource("3_script")
+
+[node name="Background" type="Polygon2D" parent="."]
+z_index = -10
+color = Color(0.055, 0.065, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Title" type="Label" parent="."]
+z_index = 5
+offset_left = 30.0
+offset_top = 22.0
+theme_override_font_sizes/font_size = 20
+text = "PIXEL FLAME  /  GROUNDED + FLOATING"
+
+[node name="Hint" type="Label" parent="."]
+z_index = 5
+offset_left = 30.0
+offset_top = 58.0
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+text = "32 x 48 px / 3x view / shared noise / bottom-center origin"
+
+[node name="Grounded" parent="." instance=ExtResource("1_body")]
+position = Vector2(90, 254)
+scale = Vector2(3, 3)
+base_profile = 0
+
+[node name="Floating" parent="." instance=ExtResource("1_body")]
+position = Vector2(245, 254)
+scale = Vector2(3, 3)
+
+[node name="FrontOnly" type="Node2D" parent="."]
+position = Vector2(400, 254)
+scale = Vector2(3, 3)
+
+[node name="Object" type="Polygon2D" parent="FrontOnly"]
+z_index = 1
+color = Color(0.56, 0.59, 0.65, 1)
+polygon = PackedVector2Array(-10, -27, 10, -27, 10, -25, 12, -25, 12, -4, 9, -4, 9, -2, -9, -2, -9, -4, -12, -4, -12, -25, -10, -25)
+
+[node name="Rune" type="Polygon2D" parent="FrontOnly/Object"]
+color = Color(0.12, 0.14, 0.2, 1)
+polygon = PackedVector2Array(-2, -22, 2, -22, 2, -18, 6, -18, 6, -14, 2, -14, 2, -8, -2, -8, -2, -14, -6, -14, -6, -18, -2, -18)
+
+[node name="Front" parent="FrontOnly" instance=ExtResource("2_front")]
+
+[node name="Combined" type="Node2D" parent="."]
+position = Vector2(555, 254)
+scale = Vector2(3, 3)
+
+[node name="Body" parent="Combined" instance=ExtResource("1_body")]
+base_profile = 0
+
+[node name="Object" type="Polygon2D" parent="Combined"]
+z_index = 1
+color = Color(0.56, 0.59, 0.65, 1)
+polygon = PackedVector2Array(-10, -27, 10, -27, 10, -25, 12, -25, 12, -4, 9, -4, 9, -2, -9, -2, -9, -4, -12, -4, -12, -25, -10, -25)
+
+[node name="Rune" type="Polygon2D" parent="Combined/Object"]
+color = Color(0.12, 0.14, 0.2, 1)
+polygon = PackedVector2Array(-2, -22, 2, -22, 2, -18, 6, -18, 6, -14, 2, -14, 2, -8, -2, -8, -2, -14, -6, -14, -6, -18, -2, -18)
+
+[node name="Front" parent="Combined" instance=ExtResource("2_front")]
+
+[node name="GroundedLabel" type="Label" parent="."]
+z_index = 5
+offset_left = 27.0
+offset_top = 272.0
+text = "01  GROUNDED"
+
+[node name="FloatingLabel" type="Label" parent="."]
+z_index = 5
+offset_left = 185.0
+offset_top = 272.0
+text = "02  FLOATING"
+
+[node name="FrontLabel" type="Label" parent="."]
+z_index = 5
+offset_left = 335.0
+offset_top = 272.0
+text = "03  FRONT / z = 2"
+
+[node name="CombinedLabel" type="Label" parent="."]
+z_index = 5
+offset_left = 495.0
+offset_top = 272.0
+text = "04  COMBINED"
+
+[node name="FlashButton" type="Button" parent="."]
+z_index = 5
+offset_left = 30.0
+offset_top = 315.0
+offset_right = 170.0
+offset_bottom = 345.0
+focus_mode = 0
+text = "Flash / SPACE"
+
+[node name="FlashHint" type="Label" parent="."]
+z_index = 5
+offset_left = 190.0
+offset_top = 320.0
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "Flame colors flash; the placeholder object stays unchanged."
+
+[connection signal="pressed" from="FlashButton" to="." method="flash"]
