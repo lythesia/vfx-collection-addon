@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://flame_v2/demo.gd" id="1"]
+[ext_resource type="PackedScene" path="res://flame_v2/flame_v2.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://flame_v2/flame_float.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://flame/flame.tscn" id="4"]
+
+[node name="FlameV2Demo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Grounded" parent="." instance=ExtResource("2")]
+position = Vector2(280, 235)
+scale = Vector2(3, 3)
+sparks_enabled = true
+
+[node name="Floating" parent="." instance=ExtResource("3")]
+position = Vector2(490, 235)
+scale = Vector2(3, 3)
+
+[node name="Previous" parent="." instance=ExtResource("4")]
+position = Vector2(85, 235)
+scale = Vector2(3, 3)
+
+[node name="GroundedNative" parent="." instance=ExtResource("2")]
+position = Vector2(280, 327)
+
+[node name="FloatingNative" parent="." instance=ExtResource("3")]
+position = Vector2(490, 327)
+
+[node name="PreviousNative" parent="." instance=ExtResource("4")]
+position = Vector2(85, 327)
