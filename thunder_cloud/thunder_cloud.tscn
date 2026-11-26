@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://donks20emr1ds"]
+
+[ext_resource type="Script" uid="uid://dn2qtd8vnhk47" path="res://thunder_cloud/thunder_cloud.gd" id="1"]
+[ext_resource type="Script" uid="uid://wu0crrdux70o" path="res://thunder_cloud/cloud_puff.gd" id="2_66w4o"]
+
+[node name="ThunderCloud" type="Node2D" unique_id=791600384]
+script = ExtResource("1")
+pixel_size = 1
+layout_seed = 99918
+front_count = 5
+flash_reach = 1.0
+
+[node name="Puff1" type="Marker2D" parent="." unique_id=1699206274]
+position = Vector2(12.000002, 2)
+rotation = -0.03349655
+script = ExtResource("2_66w4o")
+radius = Vector2(18, 8)
+phase = 0.8227058
+
+[node name="Puff2" type="Marker2D" parent="." unique_id=1114085255]
+position = Vector2(-24.999996, -1)
+rotation = -0.10494201
+script = ExtResource("2_66w4o")
+radius = Vector2(4, 5)
+phase = 1.183584
+
+[node name="Puff3" type="Marker2D" parent="." unique_id=1642543699]
+position = Vector2(-10, -2)
+rotation = 0.08948148
+script = ExtResource("2_66w4o")
+radius = Vector2(18, 8.924)
+phase = 4.019864
+
+[node name="Puff4" type="Marker2D" parent="." unique_id=845572154]
+position = Vector2(-18, -10)
+rotation = -0.042822182
+script = ExtResource("2_66w4o")
+radius = Vector2(12.903, 6.35)
+phase = 1.4760432
+
+[node name="Puff5" type="Marker2D" parent="." unique_id=335242145]
+position = Vector2(-14.000001, -14.999999)
+rotation = 0.0878394
+script = ExtResource("2_66w4o")
+radius = Vector2(7.5, 5)
+phase = 5.9650126
+
+[node name="Puff6" type="Marker2D" parent="." unique_id=462588631]
+position = Vector2(-30.999998, 5.9999995)
+rotation = -0.05611648
+script = ExtResource("2_66w4o")
+radius = Vector2(6, 4)
+has_shadow = true
+phase = 5.314311
+
+[node name="Puff7" type="Marker2D" parent="." unique_id=1993158146]
+position = Vector2(-18, 6)
+rotation = -0.043995403
+script = ExtResource("2_66w4o")
+radius = Vector2(12, 7.643)
+has_shadow = true
+phase = 3.2466705
+
+[node name="Puff8" type="Marker2D" parent="." unique_id=581739586]
+position = Vector2(-2, 5.0000005)
+rotation = -0.051148422
+script = ExtResource("2_66w4o")
+radius = Vector2(12.6, 8.553)
+has_shadow = true
+phase = 3.4652166
+
+[node name="Puff9" type="Marker2D" parent="." unique_id=1245055891]
+position = Vector2(12, 2)
+rotation = 0.046133514
+script = ExtResource("2_66w4o")
+radius = Vector2(10, 6.936)
+has_shadow = true
+discharge_source = true
+phase = 4.8822036
+
+[node name="Puff10" type="Marker2D" parent="." unique_id=385938571]
+position = Vector2(27.000002, 6.0000005)
+rotation = -0.035191365
+script = ExtResource("2_66w4o")
+radius = Vector2(6.885, 4.06)
+has_shadow = true
+phase = 4.1497464
