@@ -7,7 +7,7 @@
 打开 `res://light_stripe/demo.tscn`，按 **F6**：
 
 - 拖动 A / C 两个十字，实时改变起点和终点。
-- 右侧滑条调整弯曲、初速度、加速度、长度、全宽、尾部收细。
+- 右侧滑条调整弯曲、平均速度、ease-in 强度、匀速混合比例、长度、全宽、尾部收细。
 - **Flip Y** 切换向上 / 向下；**Palette** 切换三组配色。
 - **Replay / 空格** 重播，**Pause / P** 暂停与继续；**Scrub** 拖动查看完整生命周期。
 - **Path** 开关辅助路径。端点十字和面板仅属于 demo。
@@ -35,7 +35,8 @@ func emit_stripe(from: Vector2, to: Vector2) -> void:
 
 - **Control Position**：二次贝塞尔控制点 B 在线段 A→C 上的基准比例。
 - **Control Offset X / Bend Height**：在该基准上附加 X / Y 偏移。`B = lerp(A, C, Control Position) + Vector2(Control Offset X, Bend Height)`。Godot 本地 Y 正方向向下，所以 **Bend Height < 0 向上，> 0 向下，= 0 无垂直偏移**。旋转根节点后，弯曲方向也随根节点旋转。B 是控制点，曲线通常不经过 B；端点等高时曲线最大垂直偏移约为 Bend Height 的一半。
-- **Speed**：初速度，像素/秒；**Acceleration**：像素/秒²，设为 0 即沿路径近似匀速。用累计弧长查找位置，避免直接插值贝塞尔 t 带来的速度不均。
+- **Speed**：平均速度，像素/秒，总时长 = (路径长 + Stripe Length) / Speed。用累计弧长查找位置，避免直接插值贝塞尔 t 带来的速度不均。
+- **Flight Ease / Linear Blend**：位移曲线 `head = 总距离 × lerp(ease(u, Flight Ease), u, Linear Blend)`，`u = t / 总时长`，只影响快慢分布，不改变总时长。`ease()` 为 Godot 内置函数：1 匀速，> 1 为 ease-in `u^c`（2 二次、3 三次），0 ~ 1 为 ease-out，< 0 为 ease-in-out。纯 ease-in 从静止起步；Linear Blend 把起步速度抬到 `Blend × 平均速度`，终速为 `(Blend + (1 - Blend) × c) × 平均速度`。
 - **Stripe Length**：头部后方保留的固定路径长度。刚出生逐渐长出，抵达终点后逐渐缩短；允许长于整条路径。
 - **Stripe Width**：最大全宽。头尾收口后实际最宽处可能稍小。
 - **Tail Taper Power**：沿头→尾的宽度倍率为 `(1 - age)^power`。越大越早收细；越小主体越饱满、越靠近尾端才明显收尖。这是沿带子的收细速率，不是秒数。

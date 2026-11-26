@@ -17,10 +17,12 @@ const PALETTE_SHADER = preload("res://light_stripe/light_stripe.gdshader")
 @export_range(-512.0, 512.0, 1.0, "or_less", "or_greater") var bend_height: float = -140.0
 
 @export_group("Motion")
-## 初速度，单位：本地像素 / 秒。按弧长运动，不直接推进贝塞尔 t。
-@export_range(1.0, 1000.0, 1.0, "or_greater") var speed: float = 90.0
-## 本地像素 / 秒²；0 为匀速。
-@export_range(0.0, 2000.0, 1.0, "or_greater") var acceleration: float = 160.0
+## 平均速度，单位：本地像素 / 秒，决定总时长。按弧长运动，不直接推进贝塞尔 t。
+@export_range(1.0, 1000.0, 1.0, "or_greater") var speed: float = 200.0
+## Godot ease() 曲线：1 匀速，>1 ease-in（u^c），0~1 ease-out，<0 ease-in-out。
+@export_exp_easing var flight_ease: float = 2.5
+## 与匀速的混合比例：0 为纯 ease，1 为匀速。ease-in 时即起步速度 / 平均速度。
+@export_range(0.0, 1.0, 0.01) var linear_blend: float = 0.35
 @export var autoplay: bool = false
 @export var loop: bool = false
 @export_range(0.0, 5.0, 0.05) var loop_delay: float = 0.45
@@ -126,11 +128,15 @@ func seek(progress: float) -> void:
 
 
 func get_duration() -> float:
-	var distance := _path_length + maxf(stripe_length, 1.0)
-	var velocity := maxf(speed, 1.0)
-	var accel := maxf(acceleration, 0.0)
-	# 稳定形式，避免很小的加速度导致相减损失精度。
-	return 2.0 * distance / (velocity + sqrt(velocity * velocity + 2.0 * accel * distance))
+	return (_path_length + maxf(stripe_length, 1.0)) / maxf(speed, 1.0)
+
+
+## 归一化位移曲线：u ∈ [0, 1] → [0, 1]，导数即相对平均速度的倍率。
+func ease_progress(u: float) -> float:
+	u = clampf(u, 0.0, 1.0)
+	# ease(u, 0) 恒为 0，会让光带停在起点。
+	var eased := u if is_zero_approx(flight_ease) else ease(u, flight_ease)
+	return lerpf(eased, u, linear_blend)
 
 
 func get_progress() -> float:
@@ -243,10 +249,11 @@ func _refresh() -> void:
 		seconds = _preview_elapsed if preview_playing else preview_progress * duration
 	elif not _has_played:
 		seconds = 0.0
-	var head := _path_length + maxf(stripe_length, 1.0)
+	var distance := _path_length + maxf(stripe_length, 1.0)
+	var head := distance
 	if seconds < duration:
 		var time := floorf(seconds * maxi(animation_fps, 1)) / maxi(animation_fps, 1)
-		head = maxf(speed, 1.0) * time + 0.5 * maxf(acceleration, 0.0) * time * time
+		head = distance * ease_progress(time / duration)
 	var key := [head, stripe_length, stripe_width, tail_taper_power, head_rounding_length,
 		absorption_length, pixel_size, head_color, body_color, tail_color,
 		head_color_fraction, tail_color_fraction, tail_dissolve, show_path_guide]

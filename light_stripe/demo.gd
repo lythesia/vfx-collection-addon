@@ -48,10 +48,12 @@ func _build_panel() -> void:
 	layer.add_child(panel)
 	_bend_slider = _add_slider(panel, "Bend Y", -180.0, 180.0, 1.0, stripe.bend_height,
 		func(value: float): stripe.bend_height = value)
-	_add_slider(panel, "Speed", 10.0, 400.0, 1.0, stripe.speed,
+	_add_slider(panel, "Avg speed", 20.0, 600.0, 1.0, stripe.speed,
 		func(value: float): stripe.speed = value; _restart_if_playing())
-	_add_slider(panel, "Accel", 0.0, 500.0, 10.0, stripe.acceleration,
-		func(value: float): stripe.acceleration = value; _restart_if_playing())
+	_add_slider(panel, "Ease in", 1.0, 6.0, 0.05, stripe.flight_ease,
+		func(value: float): stripe.flight_ease = value; _restart_if_playing())
+	_add_slider(panel, "Linear mix", 0.0, 1.0, 0.01, stripe.linear_blend,
+		func(value: float): stripe.linear_blend = value; _restart_if_playing())
 	_add_slider(panel, "Length", 8.0, 260.0, 1.0, stripe.stripe_length,
 		func(value: float): stripe.stripe_length = value)
 	_add_slider(panel, "Width", 2.0, 28.0, 0.5, stripe.stripe_width,

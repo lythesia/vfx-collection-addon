@@ -1,14 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://bqow0sl5hkhyk"]
 
-[ext_resource type="Script" path="res://light_stripe/light_stripe.gd" id="1"]
+[ext_resource type="Script" uid="uid://of0x5bg0mvkr" path="res://light_stripe/light_stripe.gd" id="1"]
 
-[node name="LightStripe" type="Node2D"]
+[node name="LightStripe" type="Node2D" unique_id=585105383]
 texture_filter = 1
 script = ExtResource("1")
 
-[node name="Start" type="Marker2D" parent="."]
+[node name="Start" type="Marker2D" parent="." unique_id=1138835594]
 gizmo_extents = 6.0
 
-[node name="End" type="Marker2D" parent="."]
+[node name="End" type="Marker2D" parent="." unique_id=1491259054]
 position = Vector2(240, 0)
 gizmo_extents = 6.0
