@@ -15,32 +15,32 @@ var _flash_tween: Tween
 
 
 func _ready() -> void:
-	if _auto.button_pressed:
-		_timer.start(0.7)
+    if _auto.button_pressed:
+        _timer.start(0.7)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
-		flash()
-		get_viewport().set_input_as_handled()
+    if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+        flash()
+        get_viewport().set_input_as_handled()
 
 
 func flash() -> void:
-	if _flash_tween != null and _flash_tween.is_valid():
-		_flash_tween.kill()
-	_flame.flash_strength = 1.0
-	_state.text = "FLASH"
-	_flash_tween = create_tween()
-	_flash_tween.tween_interval(hold_duration)
-	_flash_tween.tween_callback(func() -> void: _state.text = "FADING")
-	_flash_tween.tween_property(_flame, "flash_strength", 0.0, fade_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	_flash_tween.tween_callback(func() -> void: _state.text = "READY")
-	if _auto.button_pressed:
-		_timer.start(maxf(repeat_interval, hold_duration + fade_duration + 0.3))
+    if _flash_tween != null and _flash_tween.is_valid():
+        _flash_tween.kill()
+    _flame.flash_strength = 1.0
+    _state.text = "FLASH"
+    _flash_tween = create_tween()
+    _flash_tween.tween_interval(hold_duration)
+    _flash_tween.tween_callback(func() -> void: _state.text = "FADING")
+    _flash_tween.tween_property(_flame, "flash_strength", 0.0, fade_duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    _flash_tween.tween_callback(func() -> void: _state.text = "READY")
+    if _auto.button_pressed:
+        _timer.start(maxf(repeat_interval, hold_duration + fade_duration + 0.3))
 
 
 func _on_auto_toggled(enabled: bool) -> void:
-	if enabled:
-		_timer.start(0.7)
-	else:
-		_timer.stop()
+    if enabled:
+        _timer.start(0.7)
+    else:
+        _timer.stop()

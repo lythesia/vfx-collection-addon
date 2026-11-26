@@ -80,264 +80,264 @@ var _completed: bool = false
 
 
 func _ready() -> void:
-	_ensure_renderer()
-	_update_path()
-	if not Engine.is_editor_hint() and autoplay:
-		play()
-	_refresh()
+    _ensure_renderer()
+    _update_path()
+    if not Engine.is_editor_hint() and autoplay:
+        play()
+    _refresh()
 
 
 func play() -> void:
-	_elapsed = 0.0
-	_preview_elapsed = 0.0
-	_playing = true
-	_has_played = true
-	_completed = false
-	if Engine.is_editor_hint():
-		preview_playing = true
-	_render_key.clear()
+    _elapsed = 0.0
+    _preview_elapsed = 0.0
+    _playing = true
+    _has_played = true
+    _completed = false
+    if Engine.is_editor_hint():
+        preview_playing = true
+    _render_key.clear()
 
 
 func pause() -> void:
-	_playing = false
+    _playing = false
 
 
 func resume() -> void:
-	if _has_played:
-		_playing = true
-	else:
-		play()
+    if _has_played:
+        _playing = true
+    else:
+        play()
 
 
 func stop() -> void:
-	_playing = false
-	_has_played = false
-	_elapsed = 0.0
-	_render_key.clear()
-	_refresh()
+    _playing = false
+    _has_played = false
+    _elapsed = 0.0
+    _render_key.clear()
+    _refresh()
 
 
 ## 按完整生命周期定位并暂停，可用于运行时预览。
 func seek(progress: float) -> void:
-	_update_path()
-	_elapsed = clampf(progress, 0.0, 1.0) * get_duration()
-	_has_played = true
-	_playing = false
-	_completed = progress >= 1.0
-	_refresh()
+    _update_path()
+    _elapsed = clampf(progress, 0.0, 1.0) * get_duration()
+    _has_played = true
+    _playing = false
+    _completed = progress >= 1.0
+    _refresh()
 
 
 func get_duration() -> float:
-	return (_path_length + maxf(stripe_length, 1.0)) / maxf(speed, 1.0)
+    return (_path_length + maxf(stripe_length, 1.0)) / maxf(speed, 1.0)
 
 
 ## 归一化位移曲线：u ∈ [0, 1] → [0, 1]，导数即相对平均速度的倍率。
 func ease_progress(u: float) -> float:
-	u = clampf(u, 0.0, 1.0)
-	# ease(u, 0) 恒为 0，会让光带停在起点。
-	var eased := u if is_zero_approx(flight_ease) else ease(u, flight_ease)
-	return lerpf(eased, u, linear_blend)
+    u = clampf(u, 0.0, 1.0)
+    # ease(u, 0) 恒为 0，会让光带停在起点。
+    var eased := u if is_zero_approx(flight_ease) else ease(u, flight_ease)
+    return lerpf(eased, u, linear_blend)
 
 
 func get_progress() -> float:
-	return clampf(_elapsed / get_duration(), 0.0, 1.0) if _has_played else 0.0
+    return clampf(_elapsed / get_duration(), 0.0, 1.0) if _has_played else 0.0
 
 
 func _process(delta: float) -> void:
-	_update_path()
-	var duration := get_duration()
-	var cycle := duration + maxf(loop_delay, 0.0)
-	if Engine.is_editor_hint():
-		if preview_playing:
-			_preview_elapsed = fposmod(_preview_elapsed + delta, cycle)
-	elif _playing:
-		_elapsed += delta
-		if _elapsed >= duration and not _completed:
-			_completed = true
-			if not loop:
-				_playing = false
-			finished.emit()
-			if not is_inside_tree() or is_queued_for_deletion():
-				return
-		if loop and _elapsed >= cycle:
-			_elapsed = fposmod(_elapsed, cycle)
-			_completed = false
-	_refresh()
+    _update_path()
+    var duration := get_duration()
+    var cycle := duration + maxf(loop_delay, 0.0)
+    if Engine.is_editor_hint():
+        if preview_playing:
+            _preview_elapsed = fposmod(_preview_elapsed + delta, cycle)
+    elif _playing:
+        _elapsed += delta
+        if _elapsed >= duration and not _completed:
+            _completed = true
+            if not loop:
+                _playing = false
+            finished.emit()
+            if not is_inside_tree() or is_queued_for_deletion():
+                return
+        if loop and _elapsed >= cycle:
+            _elapsed = fposmod(_elapsed, cycle)
+            _completed = false
+    _refresh()
 
 
 func _update_path() -> void:
-	var start_node := get_node_or_null(start_marker) as Node2D
-	var end_node := get_node_or_null(end_marker) as Node2D
-	var key := [start_node, end_node, control_position, control_offset_x, bend_height]
-	if is_instance_valid(start_node) and is_instance_valid(end_node):
-		key.append(to_local(start_node.global_position))
-		key.append(to_local(end_node.global_position))
-	if key == _path_key:
-		return
-	_path_key = key
-	_points.clear()
-	_distances.clear()
-	_path_length = 0.0
-	_render_key.clear()
-	queue_redraw()
-	if not is_instance_valid(start_node) or not is_instance_valid(end_node):
-		return
-	_start = to_local(start_node.global_position)
-	_end = to_local(end_node.global_position)
-	_control = _start.lerp(_end, control_position) + Vector2(control_offset_x, bend_height)
-	# 采样密度跟随路径长度；缓存累计弧长，再用二分查找定位。
-	var polygon_length := _start.distance_to(_control) + _control.distance_to(_end)
-	var count := clampi(ceili(polygon_length / 1.5), 32, 4096)
-	for i in range(count + 1):
-		var t := float(i) / count
-		var point := _start.lerp(_control, t).lerp(_control.lerp(_end, t), t)
-		if i > 0:
-			_path_length += point.distance_to(_points[-1])
-		_points.append(point)
-		_distances.append(_path_length)
+    var start_node := get_node_or_null(start_marker) as Node2D
+    var end_node := get_node_or_null(end_marker) as Node2D
+    var key := [start_node, end_node, control_position, control_offset_x, bend_height]
+    if is_instance_valid(start_node) and is_instance_valid(end_node):
+        key.append(to_local(start_node.global_position))
+        key.append(to_local(end_node.global_position))
+    if key == _path_key:
+        return
+    _path_key = key
+    _points.clear()
+    _distances.clear()
+    _path_length = 0.0
+    _render_key.clear()
+    queue_redraw()
+    if not is_instance_valid(start_node) or not is_instance_valid(end_node):
+        return
+    _start = to_local(start_node.global_position)
+    _end = to_local(end_node.global_position)
+    _control = _start.lerp(_end, control_position) + Vector2(control_offset_x, bend_height)
+    # 采样密度跟随路径长度；缓存累计弧长，再用二分查找定位。
+    var polygon_length := _start.distance_to(_control) + _control.distance_to(_end)
+    var count := clampi(ceili(polygon_length / 1.5), 32, 4096)
+    for i in range(count + 1):
+        var t := float(i) / count
+        var point := _start.lerp(_control, t).lerp(_control.lerp(_end, t), t)
+        if i > 0:
+            _path_length += point.distance_to(_points[-1])
+        _points.append(point)
+        _distances.append(_path_length)
 
 
 func _point_at(distance: float) -> Vector2:
-	var low := 0
-	var high := _distances.size() - 1
-	while high - low > 1:
-		var middle := (low + high) >> 1
-		if _distances[middle] < distance:
-			low = middle
-		else:
-			high = middle
-	var span := maxf(_distances[high] - _distances[low], 0.00001)
-	return _points[low].lerp(_points[high], clampf((distance - _distances[low]) / span, 0.0, 1.0))
+    var low := 0
+    var high := _distances.size() - 1
+    while high - low > 1:
+        var middle := (low + high) >> 1
+        if _distances[middle] < distance:
+            low = middle
+        else:
+            high = middle
+    var span := maxf(_distances[high] - _distances[low], 0.00001)
+    return _points[low].lerp(_points[high], clampf((distance - _distances[low]) / span, 0.0, 1.0))
 
 
 func _ensure_renderer() -> void:
-	if is_instance_valid(_viewport):
-		return
-	# 内部节点不写入 tscn；脚本热重载时复用它们。
-	_viewport = get_node_or_null("_StripeViewport") as SubViewport
-	_sprite = get_node_or_null("_StripePixels") as Sprite2D
-	if _viewport == null:
-		_viewport = SubViewport.new()
-		_viewport.name = "_StripeViewport"
-		add_child(_viewport, false, Node.INTERNAL_MODE_BACK)
-		_mesh_instance = MeshInstance2D.new()
-		_mesh_instance.name = "Mesh"
-		_viewport.add_child(_mesh_instance)
-	else:
-		_mesh_instance = _viewport.get_node("Mesh") as MeshInstance2D
-	if _sprite == null:
-		_sprite = Sprite2D.new()
-		_sprite.name = "_StripePixels"
-		add_child(_sprite, false, Node.INTERNAL_MODE_BACK)
-	_material = ShaderMaterial.new()
-	_material.shader = PALETTE_SHADER
-	_mesh_instance.material = _material
-	_viewport.disable_3d = true
-	_viewport.transparent_bg = true
-	_viewport.msaa_2d = Viewport.MSAA_DISABLED
-	_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite.centered = false
-	_sprite.texture = _viewport.get_texture()
+    if is_instance_valid(_viewport):
+        return
+    # 内部节点不写入 tscn；脚本热重载时复用它们。
+    _viewport = get_node_or_null("_StripeViewport") as SubViewport
+    _sprite = get_node_or_null("_StripePixels") as Sprite2D
+    if _viewport == null:
+        _viewport = SubViewport.new()
+        _viewport.name = "_StripeViewport"
+        add_child(_viewport, false, Node.INTERNAL_MODE_BACK)
+        _mesh_instance = MeshInstance2D.new()
+        _mesh_instance.name = "Mesh"
+        _viewport.add_child(_mesh_instance)
+    else:
+        _mesh_instance = _viewport.get_node("Mesh") as MeshInstance2D
+    if _sprite == null:
+        _sprite = Sprite2D.new()
+        _sprite.name = "_StripePixels"
+        add_child(_sprite, false, Node.INTERNAL_MODE_BACK)
+    _material = ShaderMaterial.new()
+    _material.shader = PALETTE_SHADER
+    _mesh_instance.material = _material
+    _viewport.disable_3d = true
+    _viewport.transparent_bg = true
+    _viewport.msaa_2d = Viewport.MSAA_DISABLED
+    _viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
+    _sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    _sprite.centered = false
+    _sprite.texture = _viewport.get_texture()
 
 
 func _refresh() -> void:
-	_ensure_renderer()
-	var duration := get_duration()
-	var seconds := _elapsed
-	if Engine.is_editor_hint():
-		seconds = _preview_elapsed if preview_playing else preview_progress * duration
-	elif not _has_played:
-		seconds = 0.0
-	var distance := _path_length + maxf(stripe_length, 1.0)
-	var head := distance
-	if seconds < duration:
-		var time := floorf(seconds * maxi(animation_fps, 1)) / maxi(animation_fps, 1)
-		head = distance * ease_progress(time / duration)
-	var key := [head, stripe_length, stripe_width, tail_taper_power, head_rounding_length,
-		absorption_length, pixel_size, head_color, body_color, tail_color,
-		head_color_fraction, tail_color_fraction, tail_dissolve, show_path_guide]
-	if key == _render_key:
-		return
-	_render_key = key
-	queue_redraw()
-	if _points.size() < 2 or _path_length < 0.001:
-		_mesh_instance.mesh = null
-	else:
-		_configure_renderer()
-		_rebuild_mesh(head)
-	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+    _ensure_renderer()
+    var duration := get_duration()
+    var seconds := _elapsed
+    if Engine.is_editor_hint():
+        seconds = _preview_elapsed if preview_playing else preview_progress * duration
+    elif not _has_played:
+        seconds = 0.0
+    var distance := _path_length + maxf(stripe_length, 1.0)
+    var head := distance
+    if seconds < duration:
+        var time := floorf(seconds * maxi(animation_fps, 1)) / maxi(animation_fps, 1)
+        head = distance * ease_progress(time / duration)
+    var key := [head, stripe_length, stripe_width, tail_taper_power, head_rounding_length,
+        absorption_length, pixel_size, head_color, body_color, tail_color,
+        head_color_fraction, tail_color_fraction, tail_dissolve, show_path_guide]
+    if key == _render_key:
+        return
+    _render_key = key
+    queue_redraw()
+    if _points.size() < 2 or _path_length < 0.001:
+        _mesh_instance.mesh = null
+    else:
+        _configure_renderer()
+        _rebuild_mesh(head)
+    _viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _configure_renderer() -> void:
-	var bounds := Rect2(_points[0], Vector2.ZERO)
-	for point in _points:
-		bounds = bounds.expand(point)
-	bounds = bounds.grow(maxf(stripe_width, 1.0) * 0.5 + 2.0 * maxi(pixel_size, 1))
-	var pixel := float(maxi(pixel_size, 1))
-	var minimum := (bounds.position / pixel).floor() * pixel
-	var maximum := (bounds.end / pixel).ceil() * pixel
-	_viewport.size = Vector2i((maximum - minimum) / pixel).max(Vector2i(2, 2))
-	_mesh_instance.position = -minimum / pixel
-	_mesh_instance.scale = Vector2.ONE / pixel
-	_sprite.position = minimum
-	_sprite.scale = Vector2.ONE * pixel
-	_material.set_shader_parameter("head_color", head_color)
-	_material.set_shader_parameter("body_color", body_color)
-	_material.set_shader_parameter("tail_color", tail_color)
-	_material.set_shader_parameter("head_fraction", head_color_fraction)
-	_material.set_shader_parameter("tail_fraction", tail_color_fraction)
-	_material.set_shader_parameter("tail_dissolve", tail_dissolve)
+    var bounds := Rect2(_points[0], Vector2.ZERO)
+    for point in _points:
+        bounds = bounds.expand(point)
+    bounds = bounds.grow(maxf(stripe_width, 1.0) * 0.5 + 2.0 * maxi(pixel_size, 1))
+    var pixel := float(maxi(pixel_size, 1))
+    var minimum := (bounds.position / pixel).floor() * pixel
+    var maximum := (bounds.end / pixel).ceil() * pixel
+    _viewport.size = Vector2i((maximum - minimum) / pixel).max(Vector2i(2, 2))
+    _mesh_instance.position = -minimum / pixel
+    _mesh_instance.scale = Vector2.ONE / pixel
+    _sprite.position = minimum
+    _sprite.scale = Vector2.ONE * pixel
+    _material.set_shader_parameter("head_color", head_color)
+    _material.set_shader_parameter("body_color", body_color)
+    _material.set_shader_parameter("tail_color", tail_color)
+    _material.set_shader_parameter("head_fraction", head_color_fraction)
+    _material.set_shader_parameter("tail_fraction", tail_color_fraction)
+    _material.set_shader_parameter("tail_dissolve", tail_dissolve)
 
 
 func _rebuild_mesh(head: float) -> void:
-	var length := maxf(stripe_length, 1.0)
-	var tail := maxf(0.0, head - length)
-	var front := minf(head, _path_length)
-	if front - tail < 0.001:
-		_mesh_instance.mesh = null
-		return
-	var count := clampi(ceili((front - tail) / (maxi(pixel_size, 1) * 0.5)), 8, 2048)
-	var vertices := PackedVector2Array()
-	var uvs := PackedVector2Array()
-	var indices := PackedInt32Array()
-	for i in range(count + 1):
-		var distance := lerpf(tail, front, float(i) / count)
-		var behind := maxf(head - distance, 0.0)
-		var age := clampf(behind / length, 0.0, 1.0)
-		var center := _point_at(distance)
-		var tangent := _point_at(minf(distance + 0.5, _path_length)) - _point_at(maxf(distance - 0.5, 0.0))
-		var normal := tangent.normalized().orthogonal()
-		var taper := pow(1.0 - age, maxf(tail_taper_power, 0.01))
-		var cap := clampf(behind / maxf(head_rounding_length, 0.01), 0.0, 1.0)
-		var rounded_head := sqrt(maxf(0.0, 1.0 - (1.0 - cap) * (1.0 - cap)))
-		# 起点也逐渐展开；到终点收口。裁切不重映射 age，避免吸收时色带跳变。
-		var birth := clampf(distance / maxf(stripe_width * 0.5, 0.5), 0.0, 1.0)
-		var absorption := 1.0
-		if absorption_length > 0.0:
-			absorption = sqrt(clampf((_path_length - distance) / absorption_length, 0.0, 1.0))
-		var half_width := maxf(stripe_width, 1.0) * 0.5 * taper * rounded_head * birth * absorption
-		vertices.append(center + normal * half_width)
-		vertices.append(center - normal * half_width)
-		uvs.append(Vector2(age, 0.0))
-		uvs.append(Vector2(age, 1.0))
-		if i < count:
-			var base := i * 2
-			indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	_mesh_instance.mesh = mesh
+    var length := maxf(stripe_length, 1.0)
+    var tail := maxf(0.0, head - length)
+    var front := minf(head, _path_length)
+    if front - tail < 0.001:
+        _mesh_instance.mesh = null
+        return
+    var count := clampi(ceili((front - tail) / (maxi(pixel_size, 1) * 0.5)), 8, 2048)
+    var vertices := PackedVector2Array()
+    var uvs := PackedVector2Array()
+    var indices := PackedInt32Array()
+    for i in range(count + 1):
+        var distance := lerpf(tail, front, float(i) / count)
+        var behind := maxf(head - distance, 0.0)
+        var age := clampf(behind / length, 0.0, 1.0)
+        var center := _point_at(distance)
+        var tangent := _point_at(minf(distance + 0.5, _path_length)) - _point_at(maxf(distance - 0.5, 0.0))
+        var normal := tangent.normalized().orthogonal()
+        var taper := pow(1.0 - age, maxf(tail_taper_power, 0.01))
+        var cap := clampf(behind / maxf(head_rounding_length, 0.01), 0.0, 1.0)
+        var rounded_head := sqrt(maxf(0.0, 1.0 - (1.0 - cap) * (1.0 - cap)))
+        # 起点也逐渐展开；到终点收口。裁切不重映射 age，避免吸收时色带跳变。
+        var birth := clampf(distance / maxf(stripe_width * 0.5, 0.5), 0.0, 1.0)
+        var absorption := 1.0
+        if absorption_length > 0.0:
+            absorption = sqrt(clampf((_path_length - distance) / absorption_length, 0.0, 1.0))
+        var half_width := maxf(stripe_width, 1.0) * 0.5 * taper * rounded_head * birth * absorption
+        vertices.append(center + normal * half_width)
+        vertices.append(center - normal * half_width)
+        uvs.append(Vector2(age, 0.0))
+        uvs.append(Vector2(age, 1.0))
+        if i < count:
+            var base := i * 2
+            indices.append_array(PackedInt32Array([base, base + 1, base + 2, base + 1, base + 3, base + 2]))
+    var arrays := []
+    arrays.resize(Mesh.ARRAY_MAX)
+    arrays[Mesh.ARRAY_VERTEX] = vertices
+    arrays[Mesh.ARRAY_TEX_UV] = uvs
+    arrays[Mesh.ARRAY_INDEX] = indices
+    var mesh := ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+    _mesh_instance.mesh = mesh
 
 
 func _draw() -> void:
-	if not Engine.is_editor_hint() or not show_path_guide or _points.size() < 2:
-		return
-	draw_polyline(_points, Color(0.4, 0.75, 0.85, 0.25), 1.0)
-	draw_dashed_line(_start, _control, Color(0.6, 0.7, 0.8, 0.3), 1.0, 4.0)
-	draw_dashed_line(_control, _end, Color(0.6, 0.7, 0.8, 0.3), 1.0, 4.0)
-	draw_circle(_control, 3.0, Color("dfba76"), false, 1.0)
+    if not Engine.is_editor_hint() or not show_path_guide or _points.size() < 2:
+        return
+    draw_polyline(_points, Color(0.4, 0.75, 0.85, 0.25), 1.0)
+    draw_dashed_line(_start, _control, Color(0.6, 0.7, 0.8, 0.3), 1.0, 4.0)
+    draw_dashed_line(_control, _end, Color(0.6, 0.7, 0.8, 0.3), 1.0, 4.0)
+    draw_circle(_control, 3.0, Color("dfba76"), false, 1.0)
