@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://warp_effect/demo.gd" id="1"]
+[ext_resource type="PackedScene" path="res://warp_gate/warp_gate.tscn" id="2"]
+[ext_resource type="Script" path="res://warp_effect/warp_effect.gd" id="3"]
+
+[node name="WarpEffectDemo" type="Node2D"]
+script = ExtResource("1")
+
+[node name="BigGate" parent="." instance=ExtResource("2")]
+position = Vector2(200, 316)
+pixel_size = 5
+
+[node name="BigActor" type="Sprite2D" parent="."]
+position = Vector2(330, 276)
+scale = Vector2(5, 5)
+
+[node name="BigEffect" type="Node2D" parent="." node_paths=PackedStringArray("gate")]
+z_index = 1
+script = ExtResource("3")
+gate = NodePath("../BigGate")
+
+[node name="SmallGate" parent="." instance=ExtResource("2")]
+position = Vector2(480, 316)
+pixel_size = 2
+
+[node name="SmallActor" type="Sprite2D" parent="."]
+position = Vector2(560, 300)
+scale = Vector2(2, 2)
+
+[node name="SmallEffect" type="Node2D" parent="." node_paths=PackedStringArray("gate")]
+z_index = 1
+script = ExtResource("3")
+gate = NodePath("../SmallGate")
