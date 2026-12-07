@@ -4,9 +4,3 @@
 
 [node name="GroundLightSpot" type="Node2D" unique_id=1216518030]
 script = ExtResource("1")
-period = 1.0
-deep_alpha = 1.0
-cyan_alpha = 1.0
-deep_color = Color(0.101960786, 0.5411765, 0.27058825, 1)
-cyan_color = Color(0.23529412, 0.78431374, 0.3529412, 1)
-light_color = Color(0.5254902, 0.9411765, 0.47843137, 1)
