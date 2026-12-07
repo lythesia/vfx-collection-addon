@@ -3,7 +3,7 @@ render_mode unshaded, blend_disabled;
 // 状态着色器：在低分辨率画布上逐格判断属于哪块云团、明暗编号是多少。
 // 输出 R = 明暗编号 / 3（1 暗部，2 主体，3 亮部），G = 云团编号 / (MAX_PUFFS - 1)，A = 是否在云内。
 
-#include "res://thunder_cloud/opensimplex2s.gdshaderinc"
+#include "res://addons/vfx_collection/thunder_cloud/opensimplex2s.gdshaderinc"
 
 const int MAX_PUFFS = 16;
 

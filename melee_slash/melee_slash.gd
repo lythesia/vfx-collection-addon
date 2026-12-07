@@ -7,7 +7,7 @@ extends Node2D
 
 signal finished
 
-const SLASH_SHADER = preload("res://melee_slash/slash_palette.gdshader")
+const SLASH_SHADER = preload("res://addons/vfx_collection/melee_slash/slash_palette.gdshader")
 const DEFAULT_COLORS = [
     Color("392344"), Color("873e72"), Color("e77369"),
     Color("ffca83"), Color("fff7d6")]

@@ -34,7 +34,7 @@ func check_inner_curvature(slash: Node2D) -> void:
 func _run() -> void:
     if Engine.is_editor_hint():
         await create_timer(1.0).timeout
-    var slash = load("res://melee_slash/crescent_slash.tscn").instantiate()
+    var slash = load("res://addons/vfx_collection/melee_slash/crescent_slash.tscn").instantiate()
     root.add_child(slash)
     slash.set_process(false)
     slash.preview_playing = false
@@ -156,7 +156,7 @@ func _run() -> void:
         slash.stop()
         slash._process(0.1)
         check(slash._mesh_instance.mesh == null, "stop stays empty")
-    var demo = load("res://melee_slash/demo.tscn").instantiate()
+    var demo = load("res://addons/vfx_collection/melee_slash/demo.tscn").instantiate()
     root.add_child(demo)
     check(demo.get_node("SimpleArc").path_model == 0, "Arc demo explicitly uses endpoint mode")
     check(demo.has_node("Crescent"), "Shared demo contains crescent")

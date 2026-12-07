@@ -4,7 +4,7 @@
 
 ## Demo
 
-打开 `res://thunder_cloud/demo.tscn`，按 **F6**：
+打开 `res://addons/vfx_collection/thunder_cloud/demo.tscn`，按 **F6**：
 
 - 默认自动随机放电。点击场地把骷髅（落点）移到该位置并放电；**右键点云团**从该云团放电；**Strike / 空格** 单次放电，**Burst / B** 连续放电 3 次（每次换云内起点，落点不动），**Slow / S** 0.1 倍慢放。
 - 右侧滑条调整噪声扰动、暗部分界线、漂移速度和放电影响范围；**Layout** 换随机种子并重新生成云团子节点（只影响本次运行），**Tree** 切换树状落雷。

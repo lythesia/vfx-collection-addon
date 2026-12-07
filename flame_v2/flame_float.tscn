@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://flame_v2/flame_v2.gd" id="1"]
-[ext_resource type="Texture2D" path="res://flame_v2/textures/float_shape.png" id="2"]
-[ext_resource type="PackedScene" path="res://flame_v2/sparks.tscn" id="3"]
+[ext_resource type="Script" path="res://addons/vfx_collection/flame_v2/flame_v2.gd" id="1"]
+[ext_resource type="Texture2D" path="res://addons/vfx_collection/flame_v2/textures/float_shape.png" id="2"]
+[ext_resource type="PackedScene" path="res://addons/vfx_collection/flame_v2/sparks.tscn" id="3"]
 
 [node name="FlameFloat" type="Node2D"]
 texture_filter = 1

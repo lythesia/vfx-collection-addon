@@ -5,7 +5,7 @@ extends Node2D
 
 signal finished
 
-const PALETTE_SHADER = preload("res://light_stripe/light_stripe.gdshader")
+const PALETTE_SHADER = preload("res://addons/vfx_collection/light_stripe/light_stripe.gdshader")
 
 @export_group("Bezier Path")
 @export_node_path("Node2D") var start_marker: NodePath = ^"Start"

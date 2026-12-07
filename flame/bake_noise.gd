@@ -1,6 +1,6 @@
 extends SceneTree
 ## Optional offline bake. Runtime scenes load noise.png, never this generator.
-## godot --headless --path . --script res://flame/bake_noise.gd
+## godot --headless --path . --script res://addons/vfx_collection/flame/bake_noise.gd
 
 
 func _initialize() -> void:
@@ -22,7 +22,7 @@ func _bake() -> void:
     texture.seamless_blend_skirt = 0.2
     texture.noise = noise
     await texture.changed
-    var result := texture.get_image().save_png("res://flame/noise.png")
+    var result := texture.get_image().save_png("res://addons/vfx_collection/flame/noise.png")
     if result != OK:
         push_error("Could not save flame/noise.png: %s" % error_string(result))
         quit(1)

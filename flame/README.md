@@ -83,7 +83,7 @@ func flash_flames() -> void:
 可选：修改 `bake_noise.gd` 的种子等参数后重新烘焙，命令会覆盖共享 PNG（无需在游戏中执行）：
 
 ```sh
-godot --headless --path . --script res://flame/bake_noise.gd
+godot --headless --path . --script res://addons/vfx_collection/flame/bake_noise.gd
 ```
 
 生成器的无缝选项与异步完成方式参考 [Godot NoiseTexture2D 文档](https://docs.godotengine.org/en/4.7/classes/class_noisetexture2d.html)。

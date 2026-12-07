@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
-#include "res://flame_v2/flame_common.gdshaderinc"
+#include "res://addons/vfx_collection/flame_v2/flame_common.gdshaderinc"
 
 uniform float erosion = 1.2;
 uniform float cut_threshold = 0.76;

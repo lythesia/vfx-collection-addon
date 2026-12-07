@@ -5,7 +5,7 @@ extends Node2D
 ## 时间相位 P = TAU * 本轮进度，正弦里只用 P 的整数倍，每过一个 Period 画面无缝回到起点。
 ## 默认参数与 WarpGate 的门底光斑逐格一致：两者原点和 Pixel Size 相同时，光斑正好重合。
 
-const SHADER := preload("res://ground_light_spot/ground_light_spot.gdshader")
+const SHADER := preload("res://addons/vfx_collection/ground_light_spot/ground_light_spot.gdshader")
 
 @export_group("Canvas")
 ## 画布格数。节点原点位于画布底边中点（地面）。

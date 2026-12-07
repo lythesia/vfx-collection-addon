@@ -11,7 +11,7 @@ signal charge_started
 signal flashed
 signal recovered
 
-const SHADER := preload("res://warp_gate/warp_gate.gdshader")
+const SHADER := preload("res://addons/vfx_collection/warp_gate/warp_gate.gdshader")
 ## 蓄力时深色带变薄的量（比例距离）。
 const CHARGE_BAND_SHRINK := 0.05
 ## 蓄力时门内纹理值的偏移（亮纹变多）。

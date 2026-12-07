@@ -16,7 +16,7 @@ func check(condition: bool, description: String) -> void:
 
 
 func _run() -> void:
-    var scene = load("res://melee_slash/melee_slash.tscn")
+    var scene = load("res://addons/vfx_collection/melee_slash/melee_slash.tscn")
     var slash = scene.instantiate()
     # Geometry checks select their own model, independent of saved editor presets.
     slash.path_model = 0

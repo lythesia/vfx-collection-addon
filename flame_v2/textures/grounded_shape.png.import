@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl77wt1egq66"
-path="res://.godot/imported/grounded_shape.png-fa9c28b78fe1dd28e2701fcc3563474c.ctex"
+path="res://.godot/imported/grounded_shape.png-c6e9ea26f3c445f16e6b5f4e9e91d13b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://flame_v2/textures/grounded_shape.png"
-dest_files=["res://.godot/imported/grounded_shape.png-fa9c28b78fe1dd28e2701fcc3563474c.ctex"]
+source_file="res://addons/vfx_collection/flame_v2/textures/grounded_shape.png"
+dest_files=["res://.godot/imported/grounded_shape.png-c6e9ea26f3c445f16e6b5f4e9e91d13b.ctex"]
 
 [params]
 

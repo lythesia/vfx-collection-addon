@@ -11,8 +11,8 @@ signal discharge_started(start: Vector2, target: Vector2, puff: CloudPuff)
 signal struck
 
 const MAX_PUFFS := 16
-const STATE_SHADER := preload("res://thunder_cloud/cloud_state.gdshader")
-const DISPLAY_SHADER := preload("res://thunder_cloud/cloud_display.gdshader")
+const STATE_SHADER := preload("res://addons/vfx_collection/thunder_cloud/cloud_state.gdshader")
+const DISPLAY_SHADER := preload("res://addons/vfx_collection/thunder_cloud/cloud_display.gdshader")
 ## 没有连接闪电（或在编辑器中预览）时，从预亮结束到命中的秒数。
 const FALLBACK_STRIKE_DELAY := 0.025
 ## 闪电迟迟没有发出 struck 时，最多等待的秒数。

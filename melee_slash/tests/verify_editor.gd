@@ -9,7 +9,7 @@ func _initialize() -> void:
 func _run() -> void:
     await create_timer(1.0).timeout
     assert(Engine.is_editor_hint(), "Run this check with --editor")
-    var slash = load("res://melee_slash/melee_slash.tscn").instantiate()
+    var slash = load("res://addons/vfx_collection/melee_slash/melee_slash.tscn").instantiate()
     slash.path_model = 0
     root.add_child(slash)
     slash.preview_playing = false

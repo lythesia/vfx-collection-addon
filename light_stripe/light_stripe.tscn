@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqow0sl5hkhyk"]
 
-[ext_resource type="Script" uid="uid://of0x5bg0mvkr" path="res://light_stripe/light_stripe.gd" id="1"]
+[ext_resource type="Script" uid="uid://of0x5bg0mvkr" path="res://addons/vfx_collection/light_stripe/light_stripe.gd" id="1"]
 
 [node name="LightStripe" type="Node2D" unique_id=585105383]
 texture_filter = 1

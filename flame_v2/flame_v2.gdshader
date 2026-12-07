@@ -1,6 +1,6 @@
 shader_type canvas_item;
 render_mode unshaded, blend_disabled;
-#include "res://flame_v2/flame_common.gdshaderinc"
+#include "res://addons/vfx_collection/flame_v2/flame_common.gdshaderinc"
 
 void fragment() {
 	vec2 p = UV * source_size;

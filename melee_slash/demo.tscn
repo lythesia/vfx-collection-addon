@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://88g0to1mnax5"]
 
-[ext_resource type="PackedScene" uid="uid://csn7pkuc6pqwo" path="res://melee_slash/melee_slash.tscn" id="1"]
-[ext_resource type="PackedScene" uid="uid://bxejtv800vtui" path="res://melee_slash/crescent_slash.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://csn7pkuc6pqwo" path="res://addons/vfx_collection/melee_slash/melee_slash.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bxejtv800vtui" path="res://addons/vfx_collection/melee_slash/crescent_slash.tscn" id="2"]
 
 [node name="SlashDemo" type="Node2D" unique_id=190394565]
 

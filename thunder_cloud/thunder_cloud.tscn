@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://donks20emr1ds"]
 
-[ext_resource type="Script" uid="uid://dn2qtd8vnhk47" path="res://thunder_cloud/thunder_cloud.gd" id="1"]
-[ext_resource type="Script" uid="uid://wu0crrdux70o" path="res://thunder_cloud/cloud_puff.gd" id="2_66w4o"]
+[ext_resource type="Script" uid="uid://dn2qtd8vnhk47" path="res://addons/vfx_collection/thunder_cloud/thunder_cloud.gd" id="1"]
+[ext_resource type="Script" uid="uid://wu0crrdux70o" path="res://addons/vfx_collection/thunder_cloud/cloud_puff.gd" id="2_66w4o"]
 
 [node name="ThunderCloud" type="Node2D" unique_id=791600384]
 script = ExtResource("1")

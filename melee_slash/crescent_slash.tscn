@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxejtv800vtui"]
 
-[ext_resource type="Script" uid="uid://hgw6euko861k" path="res://melee_slash/crescent_slash.gd" id="1"]
+[ext_resource type="Script" uid="uid://hgw6euko861k" path="res://addons/vfx_collection/melee_slash/crescent_slash.gd" id="1"]
 
 [node name="CrescentSlash" type="Node2D" unique_id=1967725049]
 texture_filter = 1

@@ -5,8 +5,8 @@ extends Node2D
 ## Body and front scenes share code and noise, not mutable materials.
 ## Base Profile selects grounded or floating shape within either scene.
 
-const FLAME_SHADER = preload("res://flame/flame.gdshader")
-const DEFAULT_NOISE = preload("res://flame/noise.png")
+const FLAME_SHADER = preload("res://addons/vfx_collection/flame/flame.gdshader")
+const DEFAULT_NOISE = preload("res://addons/vfx_collection/flame/noise.png")
 const DEFAULT_COLORS = [Color("913b46"), Color("f58a45"), Color("ffe6a1")]
 
 @export_group("Shape")

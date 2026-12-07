@@ -4,7 +4,7 @@
 
 ## Demo
 
-打开 `res://light_stripe/demo.tscn`，按 **F6**：
+打开 `res://addons/vfx_collection/light_stripe/demo.tscn`，按 **F6**：
 
 - 拖动 A / C 两个十字，实时改变起点和终点。
 - 右侧滑条调整弯曲、平均速度、ease-in 强度、匀速混合比例、长度、全宽、尾部收细。

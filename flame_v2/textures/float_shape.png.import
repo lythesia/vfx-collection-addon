@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crn7bhc8hwi1e"
-path="res://.godot/imported/float_shape.png-e10553ba4a436f9ed77199b802b86192.ctex"
+path="res://.godot/imported/float_shape.png-68bc87c39264e14ebb5b8e4709e5d3ec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://flame_v2/textures/float_shape.png"
-dest_files=["res://.godot/imported/float_shape.png-e10553ba4a436f9ed77199b802b86192.ctex"]
+source_file="res://addons/vfx_collection/flame_v2/textures/float_shape.png"
+dest_files=["res://.godot/imported/float_shape.png-68bc87c39264e14ebb5b8e4709e5d3ec.ctex"]
 
 [params]
 

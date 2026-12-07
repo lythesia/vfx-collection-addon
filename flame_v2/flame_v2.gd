@@ -5,9 +5,9 @@ extends Node2D
 ## Origin is the PNG's opaque bottom center.
 ## All shader materials and render targets belong to the individual instance.
 
-const ShapeField = preload("res://flame_v2/shape_field.gd")
-const DEFAULT_SHAPE = preload("res://flame_v2/textures/grounded_shape.png")
-const DEFAULT_NOISE = preload("res://flame/noise.png")
+const ShapeField = preload("res://addons/vfx_collection/flame_v2/shape_field.gd")
+const DEFAULT_SHAPE = preload("res://addons/vfx_collection/flame_v2/textures/grounded_shape.png")
+const DEFAULT_NOISE = preload("res://addons/vfx_collection/flame/noise.png")
 const DEFAULT_COLORS = [Color("71354b"), Color("df583e"), Color("ffa94f"), Color("fff2b0")]
 
 @export_group("Shape PNG")
@@ -142,8 +142,8 @@ func _is_floating() -> bool:
 
 func _shader() -> Shader:
     if _floating_shape:
-        return preload("res://flame_v2/flame_float.gdshader")
-    return preload("res://flame_v2/flame_v2.gdshader")
+        return preload("res://addons/vfx_collection/flame_v2/flame_float.gdshader")
+    return preload("res://addons/vfx_collection/flame_v2/flame_v2.gdshader")
 
 
 func _invalidate_shape() -> void:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4iwpqo5ky1xt"]
 
-[ext_resource type="Script" uid="uid://dxypxinnprahx" path="res://ground_light_spot/ground_light_spot.gd" id="1"]
+[ext_resource type="Script" uid="uid://dxypxinnprahx" path="res://addons/vfx_collection/ground_light_spot/ground_light_spot.gd" id="1"]
 
 [node name="GroundLightSpot" type="Node2D" unique_id=1216518030]
 script = ExtResource("1")

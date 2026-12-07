@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdhfbqdk62kpo"
-path="res://.godot/imported/noise.png-7d9d762b0da1a4a39be36546fdd769c4.ctex"
+path="res://.godot/imported/noise.png-1fe9b2d567122309511d9e036b6fa095.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://flame/noise.png"
-dest_files=["res://.godot/imported/noise.png-7d9d762b0da1a4a39be36546fdd769c4.ctex"]
+source_file="res://addons/vfx_collection/flame/noise.png"
+dest_files=["res://.godot/imported/noise.png-1fe9b2d567122309511d9e036b6fa095.ctex"]
 
 [params]
 

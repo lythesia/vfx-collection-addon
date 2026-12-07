@@ -11,7 +11,7 @@
 - `flame_v2.tscn`：grounded，原始形状为等腰三角形，底部中心为原点。读取 PNG 的 alpha，计算每行不透明区间到左右边界的距离，再叠加两层有正负值的噪声。两层默认强度为 10 和 3，第二层采样倍率为 2。左右摆动随高度增大，底边保持固定。
 - `flame_float.tscn`：float，原始形状为下圆上尖的水滴 / 笋形。使用独立 shader 和包含下缘的二维近似距离场。`base_value = 1 - distance / radius`，加上随高度增强的零均值噪声，结果小于 `Cut Threshold`（默认 0.76）时显示。上部轮廓和内部颜色一起受扰动，允许出现断开的火舌。这里的 float 指轮廓悬空，不包含整个节点上下移动的动画。
 
-两个独立场景直接挂载同一个 `flame_v2.gd`，共享加载、播放、调色盘和低分辨率渲染代码，各自创建材质和 SubViewport。float 场景通过隐藏的 `_floating_shape = true` 固定选择自己的距离场和 shader，Inspector 不提供切换场景类型的模式开关。默认噪声复用项目已有的 `res://flame/noise.png`；单独迁移 V2 时需要一并带上或替换该引用。
+两个独立场景直接挂载同一个 `flame_v2.gd`，共享加载、播放、调色盘和低分辨率渲染代码，各自创建材质和 SubViewport。float 场景通过隐藏的 `_floating_shape = true` 固定选择自己的距离场和 shader，Inspector 不提供切换场景类型的模式开关。默认噪声复用项目已有的 `res://addons/vfx_collection/flame/noise.png`；单独迁移 V2 时需要一并带上或替换该引用。
 
 不再通过 `flame_float.gd extends flame_v2.gd` 继承 `@tool` 脚本：实测 Godot 4.7.2 在给基类增加成员后，只重载基类时，派生实例可能继续使用旧成员布局并报 `Bad address index`，新建派生实例也可能失败。两个场景直接挂载公共脚本避免了这条触发路径。若从旧版本更新时编辑器已经报错，请保存需要保留的场景修改，再执行 **Project → Reload Current Project**，清除内存中的旧脚本和实例；无需删除 `.godot` 缓存。相关引擎问题见 [Godot #120374](https://github.com/godotengine/godot/issues/120374)。
 
@@ -68,7 +68,7 @@ Godot 本身可以用 `Image.create()` 创建图像并用 `save_png()` 写文件
 ## 验证
 
 ```sh
-godot --headless --path . --log-file /tmp/flame-v2-smoke.log res://flame_v2/demo.tscn --quit-after 5
+godot --headless --path . --log-file /tmp/flame-v2-smoke.log res://addons/vfx_collection/flame_v2/demo.tscn --quit-after 5
 
 # 在内存里反复新增 / 删除两个成员，检查热重载中的新旧实例。
 godot --headless --path . --log-file /tmp/flame-v2-reload.log --script res://scripts/verify_flame_v2_reload.gd

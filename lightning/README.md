@@ -4,7 +4,7 @@
 
 ## Demo
 
-打开 `res://lightning/demo.tscn`，按 **F6**：
+打开 `res://addons/vfx_collection/lightning/demo.tscn`，按 **F6**：
 
 - 左侧为单雷，右侧为树状落雷，默认循环播放。点击场地会把较近的一道雷移到该位置并重新劈落。
 - 右侧滑条调整横向幅度、随机偏移，以及长 / 短分支起点、长分支展开宽度与下落比例。

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://csn7pkuc6pqwo"]
 
-[ext_resource type="Script" uid="uid://cc5c2n8tv86n4" path="res://melee_slash/melee_slash.gd" id="1"]
+[ext_resource type="Script" uid="uid://cc5c2n8tv86n4" path="res://addons/vfx_collection/melee_slash/melee_slash.gd" id="1"]
 
 [node name="MeleeSlash" type="Node2D" unique_id=1406383097]
 texture_filter = 1

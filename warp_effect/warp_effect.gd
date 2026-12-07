@@ -13,7 +13,7 @@ signal arrived
 signal vanished
 signal finished
 
-const SHADER := preload("res://warp_effect/warp_body.gdshader")
+const SHADER := preload("res://addons/vfx_collection/warp_effect/warp_body.gdshader")
 ## 替身四周多留的格数，用来画光晕。
 const MARGIN := 2
 ## 缩小阶段前段的膨胀量（格）和所占比例。

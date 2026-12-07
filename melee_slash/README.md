@@ -39,8 +39,8 @@ func attack() -> void:
 单独打开 `crescent_slash.tscn`，关闭 **Preview Playing** 后调节 **Preview Progress** 可检查各阶段轮廓。
 
 ```sh
-godot --headless --path . --log-file /tmp/crescent-test.log --script res://melee_slash/tests/verify_crescent.gd
-godot --headless --editor --path . --log-file /tmp/crescent-editor-test.log --script res://melee_slash/tests/verify_crescent.gd
+godot --headless --path . --log-file /tmp/crescent-test.log --script res://addons/vfx_collection/melee_slash/tests/verify_crescent.gd
+godot --headless --editor --path . --log-file /tmp/crescent-editor-test.log --script res://addons/vfx_collection/melee_slash/tests/verify_crescent.gd
 ```
 
 测试覆盖早期内缘凹陷回归、全内缘同向弯曲、不同收尖强度与采样密度、双端闭合、固定外缘、极扁椭圆/最大厚度下的三角形朝向、反向轨迹、宽度峰值、弧长收尖、视口范围、播放生命周期与编辑器保存重载。
@@ -118,8 +118,8 @@ func attack() -> void:
 椭圆使用真实曲线法线，视口覆盖旋转后的椭圆范围及弧带余量；近闭合/完整一圈不会按 A/B 重合误判成空路径。
 
 ```sh
-godot --headless --path . --log-file /tmp/slash-test.log --script res://melee_slash/tests/verify_slash.gd
-godot --headless --editor --path . --log-file /tmp/slash-editor-test.log --script res://melee_slash/tests/verify_editor.gd
+godot --headless --path . --log-file /tmp/slash-test.log --script res://addons/vfx_collection/melee_slash/tests/verify_slash.gd
+godot --headless --editor --path . --log-file /tmp/slash-editor-test.log --script res://addons/vfx_collection/melee_slash/tests/verify_editor.gd
 ```
 
 覆盖圆弧/直线与椭圆位置、正反方向、法线、近闭合轨迹、极端高宽比、网格范围、播放生命周期，以及编辑器参数更新、模式切换和保存重载。
